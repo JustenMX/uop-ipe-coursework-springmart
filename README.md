@@ -4,9 +4,9 @@
 
 Springmart is an exceptional full-stack e-commerce platform, seamlessly combining the robustness of Spring Boot for backend operations with the dynamic React framework for frontend development. This powerful synergy provides a solid foundation for a wide array of functionalities.
 
-# Frontend
+## Frontend
 
-## Key Dependencies
+### Key Dependencies
 
 - **React**: A JavaScript library for building user interfaces.
 - **Tailwind CSS**: A utility-first CSS framework for rapid UI development.
@@ -15,7 +15,7 @@ Springmart is an exceptional full-stack e-commerce platform, seamlessly combinin
 - **JWT Authentication**: Implements JSON Web Token (JWT) authentication for secure user access.
 - **React Router**: Facilitates navigation and routing within the React application.
 
-## User Authentication and Security
+### User Authentication and Security
 
 Springmart's frontend prioritizes user authentication and security:
 
@@ -24,15 +24,15 @@ Springmart's frontend prioritizes user authentication and security:
 - **Protected Routes**: Certain routes are protected and accessible only to authenticated users with valid JWT tokens.
 - **Secure Communication**: Ensures secure communication with the backend server, safeguarding user data during transactions.
 
-## Responsive Design with Tailwind CSS
+### Responsive Design with Tailwind CSS
 
 - **Mobile-First Approach**: Adopts a mobile-first design strategy for an optimal user experience on various devices.
 - **Tailwind CSS Framework**: Leverages Tailwind CSS for a utility-first approach to styling, enabling rapid and maintainable UI development.
 - **Custom Styling**: Implements custom styling to enhance the visual appeal and branding of the e-commerce platform.
 
-# Backend
+## Backend
 
-## Key Dependencies
+### Key Dependencies
 
 - **Spring Boot Starter**: Provides core Spring Boot functionality.
 - **Spring Boot Test Starter**: Enables comprehensive testing of Spring Boot applications.
@@ -49,7 +49,7 @@ Springmart's frontend prioritizes user authentication and security:
 - **Spring Boot Starter Security**: Provides essential security features for a Spring Boot application.
 - **OAuth2 Resource Server**: Enables OAuth2 resource server functionality.
 
-## Security in Springmart
+### Security in Springmart
 
 Security is a paramount concern for Springmart, particularly given its role as an e-commerce platform. Here's why:
 
@@ -85,7 +85,7 @@ Springmart employs a role-based access control (RBAC) system:
 
 - **Admin Role**: Administrators have additional privileges, such as managing products, categories, and user accounts.
 
-## Seamless Integration of Product Data
+### Seamless Integration of Product Data
 
 In Springmart, we've implemented a seamless integration for managing product data, leveraging the power of OpenCSV and PostgreSQL. This approach ensures a dynamic and efficient process for handling product information.
 
