@@ -1,6 +1,4 @@
-import React from "react";
 import { Link } from "react-router-dom";
-
 function BannerCTA() {
   return (
     <div className="bg-white py-6 sm:py-8 lg:py-12">

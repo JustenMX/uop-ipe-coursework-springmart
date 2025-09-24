@@ -1,5 +1,3 @@
-import React from "react";
-
 import CartCheckoutContainer from "../components/CartCheckoutContainer";
 import SpringMartNavigation from "../components/SpringMartNavigation";
 

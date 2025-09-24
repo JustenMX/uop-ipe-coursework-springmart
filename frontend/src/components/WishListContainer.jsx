@@ -1,63 +1,59 @@
-import React from "react";
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect } from "react";
 import ProductListingCard from "./ProductListingCard";
 import springmartAPI from "../api/springmartAPI";
-import { useAuth } from "../context/AuthContext";
-//
 function WishListContainer() {
-  const { token, userId } = useAuth();
-  const [wishList, setWishList] = useState(null);
+  const [wishList, setWishList] = useState();
+  const userId = localStorage.getItem("userId");
 
   /**
    * ==============================================
    * FETCH WISHLIST
    * ==============================================
    */
-
   const getWishList = async () => {
-    if (!token || !userId) {
-      console.warn("No authentication info found. Skipping wishlist fetch.");
-      return;
-    }
-
     try {
-      const headers = { Authorization: `Bearer ${token}` };
-      const response = await springmartAPI.get(`/wishlist/${userId}`, {
+      const jwtToken = localStorage.getItem("jwtToken");
+      const headers = {
+        Authorization: `Bearer ${jwtToken}`,
+      };
+      const response = await springmartAPI.get(`wishlist/${userId}`, {
         headers,
       });
-      console.log("Wishlist fetched:", response.data);
+      console.log(response.data);
       setWishList(response.data);
     } catch (error) {
-      console.error("Error fetching wishlist:", error);
+      console.error("Error:", error);
     }
   };
 
   useEffect(() => {
     getWishList();
-  }, [token, userId]);
+  }, [userId]);
 
   console.log(wishList);
 
   /**
-   * =====================================a========
+   * ==============================================
    * DELETE WISHLIST ITEM
    * ==============================================
    */
 
   const deleteWishListItem = async (productId) => {
     try {
-      const headers = { Authorization: `Bearer ${token}` };
-      await springmartAPI.delete(`/wishlistitem/${productId}`, { headers });
-      getWishList(); // Refresh wishlist after deletion
+      const jwtToken = localStorage.getItem("jwtToken");
+      const headers = {
+        Authorization: `Bearer ${jwtToken}`,
+      };
+      const response = await springmartAPI.delete(`wishlistitem/${productId}`, {
+        headers,
+      });
+      console.log(response.data);
+      getWishList();
     } catch (error) {
-      console.error("Error deleting wishlist item:", error);
+      console.error("Error:", error);
     }
   };
-
-  // Render loading state if wishlist is not fetched yet
-  if (!wishList) {
-    return <div>Loading wishlist...</div>;
-  }
 
   return (
     <div className="bg-white py-6 sm:py-8 lg:py-12">

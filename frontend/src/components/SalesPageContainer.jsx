@@ -1,5 +1,4 @@
 /* eslint-disable react/prop-types */
-import React from "react";
 import ProductListingCard from "./ProductListingCard";
 
 function SalesPageContainer(props) {

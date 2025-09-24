@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { React, useState } from "react";
+import { useState } from "react";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";

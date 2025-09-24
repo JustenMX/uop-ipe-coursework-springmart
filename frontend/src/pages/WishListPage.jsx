@@ -1,4 +1,3 @@
-import React from "react";
 import SpringMartNavigation from "../components/SpringMartNavigation";
 import WishListContainer from "../components/WishListContainer";
 

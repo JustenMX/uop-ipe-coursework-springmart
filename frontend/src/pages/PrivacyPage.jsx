@@ -1,4 +1,3 @@
-import React from "react";
 import PrivacyContainer from "../components/PrivacyContainer";
 
 function PrivacyPage() {

@@ -1,5 +1,4 @@
 /* eslint-disable react/prop-types */
-import React from "react";
 import ProductListingCard from "./ProductListingCard";
 
 function ProductListingContainer(props) {
@@ -17,24 +16,20 @@ function ProductListingContainer(props) {
         <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2 md:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
           {/* Products listed here */}
 
-          {Array.isArray(productList) && productList.length > 0 ? (
-            productList.map((product) => (
-              <div key={product.id}>
-                <ProductListingCard
-                  productListingImgSrc={product.imgUrl}
-                  productListingImgAlt="springmart product"
-                  productListingPromotionLabel={product.saleItem}
-                  productListingProductName={product.label}
-                  productListingProductBrand={product.brand}
-                  productListingCurrentPrice={product.currentPrice}
-                  productListingOriginalPrice={product.originalPrice}
-                  params={product.id}
-                />
-              </div>
-            ))
-          ) : (
-            <div>No products found.</div>
-          )}
+          {productList.map((product) => (
+            <div key={product.id}>
+              <ProductListingCard
+                productListingImgSrc={product.imgUrl}
+                productListingImgAlt="springmart product"
+                productListingPromotionLabel={product.saleItem}
+                productListingProductName={product.label}
+                productListingProductBrand={product.brand}
+                productListingCurrentPrice={product.currentPrice}
+                productListingOriginalPrice={product.originalPrice}
+                params={product.id}
+              />
+            </div>
+          ))}
         </div>
       </div>
     </div>

@@ -1,5 +1,4 @@
-import React from "react";
-
+/* eslint-disable react/prop-types */
 function CartCheckoutFunnel() {
   return (
     <div className="flex flex-col items-end gap-4">

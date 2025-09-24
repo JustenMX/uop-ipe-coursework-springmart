@@ -1,4 +1,4 @@
-import { React, useCallback, useRef } from "react";
+import { useCallback, useRef } from "react";
 import ReactCanvasConfetti from "react-canvas-confetti";
 import mascot from "../assets/mascot.svg";
 

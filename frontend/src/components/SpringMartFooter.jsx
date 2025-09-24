@@ -1,4 +1,3 @@
-import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import logo from "../assets/logo.svg";
 import {
@@ -262,7 +261,7 @@ function SpringMartFooter() {
         </div>
 
         <div className="border-t py-8 text-center text-sm text-gray-400">
-          © 2025 - Present Spring Mart. All rights reserved.
+          © 2023 - Present Spring Mart. All rights reserved.
         </div>
       </footer>
     </div>

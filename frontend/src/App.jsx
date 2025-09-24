@@ -1,5 +1,5 @@
-import React from "react";
 import "./index.css";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LandingPage from "./pages/LandingPage";
 import AuthPage from "./pages/AuthPage";
@@ -18,110 +18,69 @@ import ProductListingPage from "./pages/ProductListingPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import CartCheckoutSuccess from "./pages/CartCheckoutSuccess";
 import CartCheckoutFail from "./pages/CartCheckoutFail";
-import ProtectedRoute from "./routes/ProtectedRoute";
+import springmartAPI from "./api/springmartAPI";
 
 function App() {
+  const [productList, setProductList] = useState({});
+
+  /**
+   * ==============================================
+   * FETCH PRODUCTS
+   * ==============================================
+   */
+  useEffect(() => {
+    const getAllProducts = async () => {
+      try {
+        const jwtToken = localStorage.getItem("jwtToken");
+        const headers = {
+          Authorization: `Bearer ${jwtToken}`,
+        };
+        const response = await springmartAPI.get("/product", { headers });
+        console.log(response.data);
+        setProductList(response.data);
+      } catch (error) {
+        console.error("Error:", error);
+      }
+    };
+    getAllProducts();
+  }, []);
+
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public Routes */}
+        {/* Landing routes */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/authenticate" element={<AuthPage />} />
         <Route path="/register" element={<RegistrationPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
-
-        {/* Private Routes */}
-        <Route
-          path="/springmart"
-          element={
-            <ProtectedRoute>
-              <SpringMartPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/springmart/category"
-          element={
-            <ProtectedRoute>
-              <CategoryPage />
-            </ProtectedRoute>
-          }
-        />
+        {/* Spring Mart Routes */}
+        <Route path="/springmart" element={<SpringMartPage />} />
+        <Route path="/springmart/category" element={<CategoryPage />} />
         <Route
           path="/springmart/products"
-          element={
-            <ProtectedRoute>
-              <ProductListingPage />
-            </ProtectedRoute>
-          }
+          element={<ProductListingPage productList={productList} />}
         />
         <Route
           path="/springmart/products/:productId"
-          element={
-            <ProtectedRoute>
-              <ProductDetailPage />
-            </ProtectedRoute>
-          }
+          element={<ProductDetailPage productList={productList} />}
         />
         <Route
           path="/springmart/sales"
-          element={
-            <ProtectedRoute>
-              <SalesPage />
-            </ProtectedRoute>
-          }
+          element={<SalesPage productList={productList} />}
         />
-        <Route
-          path="/springmart/about"
-          element={
-            <ProtectedRoute>
-              <AboutPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/springmart/wishlist"
-          element={
-            <ProtectedRoute>
-              <WishListPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/springmart/user"
-          element={
-            <ProtectedRoute>
-              <UserAccountPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/springmart/checkout"
-          element={
-            <ProtectedRoute>
-              <CartCheckoutPage />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/springmart/about" element={<AboutPage />} />
+        <Route path="/springmart/wishlist" element={<WishListPage />} />
+        <Route path="/springmart/user" element={<UserAccountPage />} />
+        <Route path="/springmart/checkout" element={<CartCheckoutPage />} />
         <Route
           path="/springmart/checkout/success"
-          element={
-            <ProtectedRoute>
-              <CartCheckoutSuccess />
-            </ProtectedRoute>
-          }
+          element={<CartCheckoutSuccess />}
         />
         <Route
           path="/springmart/checkout/fail"
-          element={
-            <ProtectedRoute>
-              <CartCheckoutFail />
-            </ProtectedRoute>
-          }
+          element={<CartCheckoutFail />}
         />
-
-        {/* Fallback Error Route */}
         <Route path="*" element={<ErrorPage />} />
       </Routes>
     </BrowserRouter>

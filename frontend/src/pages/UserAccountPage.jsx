@@ -1,4 +1,3 @@
-import React from "react";
 import SpringMartNavigation from "../components/SpringMartNavigation";
 import WorkInProgress from "../components/WorkInProgressContainer";
 

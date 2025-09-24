@@ -1,13 +1,10 @@
-import React from "react";
+/* eslint-disable react/prop-types */
 import SpringMartFooter from "../components/SpringMartFooter";
 import ProductDetailContainer from "../components/ProductDetailContainer";
 import SpringMartNavigation from "../components/SpringMartNavigation";
-import { useProducts } from "../context/ProductContext";
 
-function ProductDetailPage() {
-  const { productList, loading } = useProducts();
-  if (loading) return <div>Loading product details...</div>;
-
+function ProductDetailPage(props) {
+  const { productList } = props;
   return (
     <div>
       <SpringMartNavigation />

@@ -1,5 +1,3 @@
-import React from "react";
-
 import SpringMartNavigation from "../components/SpringMartNavigation";
 import CategoryPageContainer from "../components/CategoryPageContainer";
 

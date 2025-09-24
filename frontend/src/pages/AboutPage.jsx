@@ -1,4 +1,3 @@
-import React from "react";
 import AboutPageContainer from "../components/AboutPageContainer";
 import SpringMartNavigation from "../components/SpringMartNavigation";
 

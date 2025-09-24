@@ -1,4 +1,3 @@
-import React from "react";
 import TermsContainer from "../components/TermsContainer";
 
 function TermsPage() {

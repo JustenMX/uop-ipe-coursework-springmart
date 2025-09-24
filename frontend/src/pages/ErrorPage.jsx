@@ -1,5 +1,3 @@
-import React from "react";
-
 import ErrorContainer from "../components/ErrorContainer";
 
 function ErrorPage() {

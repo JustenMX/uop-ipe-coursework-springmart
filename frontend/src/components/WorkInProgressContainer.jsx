@@ -1,4 +1,4 @@
-import React from "react";
+import panarello from "../assets/panarello.mp4";
 
 function WorkInProgress() {
   return (
@@ -10,7 +10,7 @@ function WorkInProgress() {
           muted
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source src="/panarello.mp4" type="video/mp4" />
+          <source src={panarello} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="absolute inset-0 bg-black bg-opacity-50"></div>

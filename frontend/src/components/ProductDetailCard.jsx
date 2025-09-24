@@ -1,5 +1,4 @@
 /* eslint-disable react/prop-types */
-import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart, faTruckFast } from "@fortawesome/free-solid-svg-icons";
 
@@ -15,7 +14,7 @@ function ProductDetailCard(props) {
     productDetailBrand,
     productDetailName,
     productDetailCurrentPrice,
-    productDetailOriginalPrice,
+    productDetailOrginalPrice,
     productDetailDescription,
     addToWishList,
   } = props;
@@ -79,7 +78,7 @@ function ProductDetailCard(props) {
 
             {productPromotionLabel && (
               <span className="mb-0.5 text-red-500 line-through">
-                ${productDetailOriginalPrice}
+                ${productDetailOrginalPrice}
               </span>
             )}
           </div>

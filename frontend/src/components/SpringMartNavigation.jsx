@@ -1,7 +1,7 @@
-import { React, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
 import logo from "../assets/logo.svg";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faHeart,
@@ -11,7 +11,6 @@ import {
 
 function SpringMartNavigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { logout } = useAuth();
 
   const navigate = useNavigate();
 
@@ -20,7 +19,9 @@ function SpringMartNavigation() {
   };
 
   const handleLogout = () => {
-    logout();
+    localStorage.removeItem("jwtToken");
+    localStorage.removeItem("userId");
+    localStorage.removeItem("username");
     navigate("/");
   };
 
@@ -48,7 +49,7 @@ function SpringMartNavigation() {
             </Link>
 
             <div className="relative group">
-              <Link to="/springmart/">
+              <Link to="/springmart/category">
                 <span className="text-lg font-semibold text-gray-600 group-hover:text-indigo-500 group-hover:cursor-pointer">
                   Categories
                 </span>
@@ -61,19 +62,19 @@ function SpringMartNavigation() {
                   Beverages
                 </Link>
                 <Link
-                  to="/springmart/category/"
+                  to="/springmart/category/frozen"
                   className="block px-4 py-2 hover:bg-gray-100"
                 >
                   Frozen
                 </Link>
                 <Link
-                  to="/springmart/category"
+                  to="/springmart/category/snacks"
                   className="block px-4 py-2 hover:bg-gray-100"
                 >
                   Snacks
                 </Link>
                 <Link
-                  to="/springmart/category"
+                  to="/springmart/category/essentials"
                   className="block px-4 py-2 hover:bg-gray-100"
                 >
                   Essentials

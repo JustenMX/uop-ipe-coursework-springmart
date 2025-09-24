@@ -1,6 +1,4 @@
-import React from "react";
 import AuthForm from "./AuthForm";
-import panarello from "../assets/panarello.mp4"; // Ensure the path is correct
 
 function AuthContainer() {
   return (
@@ -11,10 +9,10 @@ function AuthContainer() {
         muted
         className="absolute inset-0 w-full h-full object-cover z-0"
       >
-        <source src={panarello} type="video/mp4" />
+        <source src="src/assets/panarello.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
-
+      <div className="absolute inset-0 bg-black bg-opacity-50 z-10"></div>
       <div className="mx-auto max-w-screen-xl px-4 py-16 sm:px-6 lg:px-8 relative z-20 text-white text-center">
         <div className="mx-auto max-w-lg">
           <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">

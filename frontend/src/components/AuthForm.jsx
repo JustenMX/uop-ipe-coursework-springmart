@@ -1,15 +1,12 @@
-import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import springmartAPI from "../api/springmartAPI";
-import { useAuth } from "../context/AuthContext";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 function AuthForm() {
   const navigate = useNavigate();
-  const { login } = useAuth();
 
   /**
    * ==============================================
@@ -36,41 +33,24 @@ function AuthForm() {
         );
         console.log("API Response:", response.data);
 
-        // Assume backend never returns 200 if credentials are invalid
-        const { jwt, springUserAuth } = response.data;
+        if (response.data.jwt) {
+          const jwtToken = response.data.jwt;
+          const { userId, username } = response.data.springUserAuth;
 
-        if (!jwt || !springUserAuth) {
-          toast.error("Invalid response from server.");
-          return;
+          localStorage.setItem("jwtToken", jwtToken);
+          localStorage.setItem("userId", userId);
+          localStorage.setItem("username", username);
+
+          setTimeout(() => {
+            navigate("/springmart");
+          }, 2000);
+        } else {
+          toast.error("Invalid username or password. Please try again.");
         }
-
-        const { userId, username } = springUserAuth;
-
-        // ✅ Update AuthContext
-        login(jwt, userId, username);
-
-        // ✅ Navigate with small delay
-        setTimeout(() => {
-          navigate("/springmart");
-        }, 500);
       } catch (error) {
         console.error("Error", error);
-
-        if (error.response) {
-          const { status } = error.response;
-
-          if (status === 401 || status === 404) {
-            toast.error("Invalid username or password.");
-          } else if (status === 500) {
-            toast.error("Server error. Please try again later.");
-          } else {
-            toast.error("An unexpected error occurred.");
-          }
-        } else {
-          // Network error, CORS, no response
-          toast.error("Network error. Please check your connection.");
-        }
       }
+      // alert(JSON.stringify(values, null, 2));
     },
   });
 
