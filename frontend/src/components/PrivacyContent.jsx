@@ -74,7 +74,7 @@ function PrivacyContent() {
           If you have any questions or concerns about this Policy, please
           contact us at{" "}
           <span className="text-blue-600">
-            <a href="mailto:contact@example.com">support@springmart.com</a>.
+            <a href="mailto:justen@justenmanni.dev">support@springmart.com</a>.
           </span>
         </p>
       </section>
