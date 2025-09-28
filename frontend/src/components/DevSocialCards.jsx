@@ -1,11 +1,13 @@
 /* eslint-disable react/prop-types */
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLinkedin, faGithub } from "@fortawesome/free-brands-svg-icons";
+import { faGlobe } from "@fortawesome/free-solid-svg-icons";
 import glitch from "../assets/glitch.mp4";
 import glitchimg from "../assets/glitchimg.png";
 
 function DevSocialCards(props) {
-  const { devImgSrc, devName, devRole, devLinkedIn, devGithub } = props;
+  const { devImgSrc, devName, devRole, devLinkedIn, devGithub, devWebsite } =
+    props;
   return (
     <div className="mx-6">
       <div className="hover:-translate-y-1 hover:scale-110 duration-200 transition ease-in-out delay-150">
@@ -56,6 +58,15 @@ function DevSocialCards(props) {
               className="text-gray-400 transition duration-100 hover:text-gray-500 active:text-gray-600"
             >
               <FontAwesomeIcon icon={faGithub} size="xl" />
+            </a>
+
+            <a
+              href={devWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 transition duration-100 hover:text-gray-500 active:text-gray-600"
+            >
+              <FontAwesomeIcon icon={faGlobe} size="xl" />
             </a>
           </div>
         </div>

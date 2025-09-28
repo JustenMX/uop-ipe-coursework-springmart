@@ -45,6 +45,7 @@ function AboutPageContainer() {
               devRole="Full Stack Developer"
               devLinkedIn="https://www.linkedin.com/in/justenmanni/"
               devGithub="https://github.com/JustenMX"
+              devWebsite="https://justenmanni.dev"
             />
           </div>
         </div>
