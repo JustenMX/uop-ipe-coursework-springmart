@@ -261,7 +261,7 @@ function SpringMartFooter() {
         </div>
 
         <div className="border-t py-8 text-center text-sm text-gray-400">
-          © 2023 - Present Spring Mart. All rights reserved.
+          © 2024 SpringMart · A University of Portsmouth Project by Justen Manni
         </div>
       </footer>
     </div>
